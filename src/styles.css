@@ -70,42 +70,60 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-member-a: var(--member-a);
+  --color-member-a-ink: var(--member-a-ink);
+  --color-member-a-dot: var(--member-a-dot);
+  --color-member-b: var(--member-b);
+  --color-member-b-ink: var(--member-b-ink);
+  --color-member-b-dot: var(--member-b-dot);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --font-display: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", serif;
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0.875rem;
+  --paper: oklch(0.979 0.009 89);
+  --paper-line: oklch(0.915 0.013 84);
+  --background: oklch(0.979 0.009 89);
+  --foreground: oklch(0.255 0.028 52);
+  --card: oklch(0.994 0.005 88);
+  --card-foreground: oklch(0.255 0.028 52);
+  --popover: oklch(0.994 0.005 88);
+  --popover-foreground: oklch(0.255 0.028 52);
+  --primary: oklch(0.435 0.11 348);
+  --primary-foreground: oklch(0.986 0.006 85);
+  --secondary: oklch(0.948 0.014 84);
+  --secondary-foreground: oklch(0.32 0.03 52);
+  --muted: oklch(0.952 0.011 85);
+  --muted-foreground: oklch(0.51 0.024 58);
+  --accent: oklch(0.945 0.022 350);
+  --accent-foreground: oklch(0.38 0.08 348);
+  --destructive: oklch(0.55 0.18 24);
+  --destructive-foreground: oklch(0.986 0.006 85);
+  --border: oklch(0.895 0.015 80);
+  --input: oklch(0.895 0.015 80);
+  --ring: oklch(0.52 0.095 348);
+  --member-a: oklch(0.915 0.055 128);
+  --member-a-ink: oklch(0.36 0.075 134);
+  --member-a-dot: oklch(0.68 0.115 130);
+  --member-b: oklch(0.925 0.045 14);
+  --member-b-ink: oklch(0.41 0.09 12);
+  --member-b-dot: oklch(0.71 0.115 14);
+  --chart-1: oklch(0.68 0.115 130);
+  --chart-2: oklch(0.71 0.115 14);
+  --chart-3: oklch(0.435 0.11 348);
+  --chart-4: oklch(0.76 0.09 78);
+  --chart-5: oklch(0.62 0.075 210);
+  --sidebar: oklch(0.979 0.009 89);
+  --sidebar-foreground: oklch(0.255 0.028 52);
+  --sidebar-primary: oklch(0.435 0.11 348);
+  --sidebar-primary-foreground: oklch(0.986 0.006 85);
+  --sidebar-accent: oklch(0.948 0.014 84);
+  --sidebar-accent-foreground: oklch(0.32 0.03 52);
+  --sidebar-border: oklch(0.895 0.015 80);
+  --sidebar-ring: oklch(0.52 0.095 348);
 }
 
 .dark {
@@ -152,5 +170,16 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+}
+
+@utility font-techo {
+  font-family: var(--font-display);
+}
+
+@utility price-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
