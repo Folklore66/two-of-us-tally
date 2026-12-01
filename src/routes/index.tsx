@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NightJournalScene } from "@/components/NightJournalScene";
+import { DailyCatReward } from "@/components/DailyCatReward";
+import { JournalThemeToggle } from "@/components/JournalThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import { BarChart3, BookOpen, LogOut, Plus, UserPlus } from "lucide-react";
 import { toast } from "sonner";
@@ -388,6 +390,7 @@ function Index() {
           </div>
 
           <div className="flex items-center gap-2">
+            <JournalThemeToggle />
             {isDemo ? (
               <Button
                 type="button"
@@ -417,6 +420,14 @@ function Index() {
 
       <main className="max-w-lg mx-auto px-4 pt-4">
         <NightJournalScene />
+        {activeTab === "review" && !isDemo && bundle && (
+          <DailyCatReward
+            ledgerId={bundle.ledger.id}
+            date={selectedDate}
+            members={activeMembers}
+            userId={userId}
+          />
+        )}
         {activeTab === "timeline" ? (
           <TimelineView
             selectedDate={selectedDate}

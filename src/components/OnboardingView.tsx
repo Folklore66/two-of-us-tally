@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NightJournalScene } from "./NightJournalScene";
+import { JournalThemeToggle } from "./JournalThemeToggle";
 import { Sparkles, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,6 +48,7 @@ export function OnboardingView({
 
   return (
     <main className="journal-cover min-h-screen bg-paper px-5 py-10 flex flex-col justify-between max-w-md mx-auto">
+      <div className="self-end"><JournalThemeToggle /></div>
       <div className="pt-6 space-y-8">
         <div className="text-center space-y-3">
           <NightJournalScene />
