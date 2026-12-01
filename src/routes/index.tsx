@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { NightJournalScene } from "@/components/NightJournalScene";
 import { useCallback, useEffect, useState } from "react";
 import { BarChart3, BookOpen, LogOut, Plus, UserPlus } from "lucide-react";
 import { toast } from "sonner";
@@ -415,6 +416,7 @@ function Index() {
       </header>
 
       <main className="max-w-lg mx-auto px-4 pt-4">
+        <NightJournalScene />
         {activeTab === "timeline" ? (
           <TimelineView
             selectedDate={selectedDate}

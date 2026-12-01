@@ -273,13 +273,107 @@
 }
 .journal-cat::before { left: 0; transform: rotate(10deg) skewY(17deg); }
 .journal-cat::after { right: 0; transform: rotate(67deg) skewY(17deg); }
-.journal-cover-cats {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  padding: 14px 17px;
-  border-radius: 18px 16px 21px 15px;
-  background: var(--card);
-  border: 1px dashed var(--paper-line);
-  transform: rotate(-4deg);
+/* A twilight paper cover with a small, original reading-nook illustration. */
+:root:not(.dark) {
+  --paper: oklch(0.25 0.047 307);
+  --background: var(--paper);
+  --foreground: oklch(0.955 0.022 82);
+  --card: oklch(0.315 0.047 307);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.3 0.044 307);
+  --popover-foreground: var(--foreground);
+  --muted: oklch(0.37 0.045 308);
+  --muted-foreground: oklch(0.8 0.035 323);
+  --secondary: oklch(0.4 0.063 305);
+  --secondary-foreground: var(--foreground);
+  --accent: oklch(0.4 0.063 305);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.46 0.055 307);
+  --input: var(--border);
+  --paper-line: oklch(0.55 0.074 313);
+  --primary: oklch(0.767 0.144 19);
+  --primary-foreground: oklch(0.22 0.044 310);
+  --ring: oklch(0.81 0.11 77);
+  --destructive: oklch(0.79 0.14 21);
+  --member-a: oklch(0.86 0.11 79);
+  --member-b: oklch(0.82 0.102 11);
+  --member-a-ink: oklch(0.33 0.076 73);
+  --member-b-ink: oklch(0.34 0.091 14);
+}
+
+:root:not(.dark) body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, oklch(0.36 0.09 306 / 65%), transparent 58%),
+    repeating-conic-gradient(oklch(0.9 0.02 78 / 3%) 0% 25%, transparent 0% 50%);
+  background-size: auto, 3px 4px;
+}
+
+.journal-header h1, .journal-cover h1 { color: var(--primary); }
+.journal-entry::before {
+  background: repeating-linear-gradient(47deg, oklch(0.75 0.137 15) 0 3px, oklch(0.84 0.09 24) 3px 6px);
+}
+.journal-receipt {
+  --receipt-ink: var(--member-a-ink);
+  border-radius: 5px 7px 8px 6px;
+  border-bottom: 2px dashed color-mix(in oklch, var(--receipt-ink) 45%, transparent);
+  box-shadow: 2px 4px 0 oklch(0.12 0.03 310 / 62%);
+}
+.journal-receipt.bg-member-b { --receipt-ink: var(--member-b-ink); }
+.night-scene {
+  position: relative;
+  isolation: isolate;
+  height: clamp(100px, 27vw, 135px);
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px 16px 10px 13px;
+  background:
+    repeating-conic-gradient(oklch(0.88 0.025 69 / 6%) 0% 25%, transparent 0% 50%) 0 0 / 3px 4px,
+    radial-gradient(ellipse at 76% 65%, oklch(0.67 0.14 54 / 50%), transparent 48%),
+    linear-gradient(159deg, oklch(0.23 0.067 300), oklch(0.35 0.084 312));
+}
+.journal-cover .night-scene { height: clamp(145px, 45vw, 205px); margin: 0 auto; }
+.night-scene i { position: absolute; display: block; }
+.night-scene__moon {
+  top: 19%; left: 13%; width: 29px; height: 29px; border-radius: 50%;
+  box-shadow: -7px 4px 0 0 oklch(0.88 0.13 85);
+  transform: rotate(-18deg);
+}
+.night-scene__stars {
+  top: 22%; left: 31%; width: 4px; height: 5px;
+  background: oklch(0.88 0.13 85);
+  box-shadow: 41px -9px oklch(0.83 0.13 80), 97px 12px oklch(0.78 0.135 22), 146px -3px oklch(0.89 0.12 83), -32px 36px oklch(0.78 0.125 14);
+  transform: rotate(24deg);
+}
+.night-scene__shelf {
+  inset: auto 9% 18% 10%; height: 9px;
+  border-radius: 45% 8% 39% 14%;
+  background: repeating-linear-gradient(5deg, oklch(0.49 0.094 43) 0 2px, oklch(0.61 0.115 44) 2px 4px);
+  box-shadow: 0 4px oklch(0.18 0.04 306 / 65%);
+}
+.night-scene__books {
+  bottom: 25%; left: 15%; width: 37px; height: 27px;
+  border-radius: 3px 8px 6px 2px;
+  background: linear-gradient(to bottom, oklch(0.74 0.154 17) 0 31%, oklch(0.89 0.07 76) 31% 42%, oklch(0.53 0.115 183) 42% 71%, oklch(0.76 0.13 77) 71% 100%);
+  transform: rotate(-7deg);
+}
+.night-scene__lamp {
+  left: 77%; bottom: 24%; width: 5px; height: 39%;
+  background: oklch(0.72 0.13 72);
+  border-radius: 4px;
+}
+.night-scene__lamp::before {
+  content: ""; position: absolute; left: 50%; top: -4px; width: 36px; height: 26px;
+  transform: translateX(-50%) rotate(3deg);
+  clip-path: polygon(25% 3%, 72% 0, 100% 91%, 56% 100%, 0 92%);
+  background: repeating-linear-gradient(82deg, oklch(0.88 0.14 83) 0 4px, oklch(0.79 0.15 71) 4px 6px);
+}
+.night-scene__cat {
+  position: absolute; bottom: 27%; left: 42%;
+  transform: scale(1.72) rotate(-10deg);
+}
+.night-scene__cat--second {
+  --fur: oklch(0.47 0.069 303);
+  --ink: oklch(0.89 0.059 86);
+  left: 57%; bottom: 29%; transform: scale(1.55) rotate(12deg);
 }
