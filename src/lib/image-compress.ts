@@ -1,37 +1,38 @@
-/** Compresses a mobile photo to JPEG (max 1080px on longest side, quality 0.78). */
+import { fitPhotoDimensions, getPhotoEncoding, MAX_PHOTO_PIXELS, MAX_UPLOAD_BYTES } from "./photo-rules";
+
+/** Resize locally; PNG/WebP retain alpha, old JPEG uploads remain JPEG. */
 export async function compressImageFile(file: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(file);
-  const maxDim = 1080;
-  let { width, height } = bitmap;
-  if (width > maxDim || height > maxDim) {
-    if (width >= height) {
-      height = Math.round((height * maxDim) / width);
-      width = maxDim;
-    } else {
-      width = Math.round((width * maxDim) / height);
-      height = maxDim;
-    }
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new Error("无法读取这张图片，请选择 JPG、PNG 或 WebP 图片");
   }
+  if (bitmap.width * bitmap.height > MAX_PHOTO_PIXELS) {
+    bitmap.close();
+    throw new Error("图片尺寸过大，请选择较小的图片");
+  }
+  const { width, height } = fitPhotoDimensions(bitmap.width, bitmap.height);
+  const encoding = getPhotoEncoding(file.type);
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) {
     bitmap.close();
-    return file;
+    throw new Error("此浏览器无法处理图片，请换一张或更换浏览器");
   }
-  ctx.fillStyle = "#FAF8F2";
-  ctx.fillRect(0, 0, width, height);
   ctx.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
 
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (blob) => {
-        if (blob) resolve(blob);
+        if (blob && blob.size > MAX_UPLOAD_BYTES) reject(new Error("图片仍然过大，请选择较小的图片"));
+        else if (blob) resolve(blob);
         else reject(new Error("图片压缩失败"));
       },
-      "image/jpeg",
+      encoding.type,
       0.78
     );
   });

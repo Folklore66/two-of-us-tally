@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Run photo segmentation in a cancellable browser Worker with the small IS-Net model; this keeps saving the original responsive and prevents obsolete results from replacing a newer selection.
+- Resize photos before inference and preserve PNG/WebP alpha during private storage uploads; this bounds mobile memory while leaving historical JPEG paths unchanged.
+- Derive member subtotals from the complete selected-day expense list, independently of timeline filters; this preserves consistent daily totals.

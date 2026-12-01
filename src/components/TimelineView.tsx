@@ -6,6 +6,7 @@ import { formatYuanFromCents } from "@/lib/date";
 import { getStickerById } from "@/lib/stickers";
 import { getSignedPhotoUrl } from "@/lib/ledger-api";
 import type { ExpenseRecord, LedgerMember } from "@/lib/demo-data";
+import { getDayTotals } from "@/lib/day-totals";
 
 interface TimelineViewProps {
   selectedDate: string;
@@ -37,16 +38,7 @@ export function TimelineView({
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
 
   const memberByUserId = new Map(members.map((m) => [m.user_id, m]));
-  const memberA = members.find((m) => m.color_slot === 1);
-  const memberB = members.find((m) => m.color_slot === 2);
-
-  const totalCents = expenses.reduce((sum, e) => sum + e.amount_cents, 0);
-  const totalA = memberA
-    ? expenses.filter((e) => e.user_id === memberA.user_id).reduce((s, e) => s + e.amount_cents, 0)
-    : 0;
-  const totalB = memberB
-    ? expenses.filter((e) => e.user_id === memberB.user_id).reduce((s, e) => s + e.amount_cents, 0)
-    : 0;
+  const { memberA, memberB, totalCents, totalA, totalB } = getDayTotals(expenses, members);
 
   const filtered =
     filterUserId === "all" ? expenses : expenses.filter((e) => e.user_id === filterUserId);
@@ -56,7 +48,7 @@ export function TimelineView({
     let cancelled = false;
     const pathsToLoad = expenses
       .map((e) => e.photo_path)
-      .filter((p): p is string => Boolean(p) && !photoUrls[p!]);
+      .filter((p): p is string => typeof p === "string" && !photoUrls[p]);
 
     if (pathsToLoad.length === 0) return;
     Promise.all(
@@ -83,7 +75,7 @@ export function TimelineView({
     <div className="space-y-5 pb-28">
       <DateSwitcher selectedDate={selectedDate} onChangeDate={onChangeDate} />
 
-      <section className="bg-card border border-border rounded-2xl p-5 space-y-4">
+      <section className="space-y-2 px-1 pt-1" aria-label="当日双人共支出">
         <div className="flex items-baseline justify-between">
           <span className="text-xs text-muted-foreground">当日双人共支出</span>
           <span className="text-xs text-muted-foreground">{expenses.length} 笔</span>
@@ -91,31 +83,31 @@ export function TimelineView({
         <div className="text-3xl font-semibold text-foreground price-num">
           {formatYuanFromCents(totalCents)}
         </div>
-        <div className="grid grid-cols-2 gap-2.5 pt-1">
-          <div className="rounded-xl bg-member-a/70 px-3.5 py-2.5 flex items-center justify-between">
+      </section>
+        <div className="grid grid-cols-2 gap-3" aria-label="当日成员小计">
+          <div className="rounded-lg border border-member-a-dot/35 bg-member-a px-4 py-4 min-w-0 space-y-3" aria-label={`${memberA?.nickname ?? "成员一"}当日小计`}>
             <div className="flex items-center gap-1.5 min-w-0">
               <span className="w-2 h-2 rounded-full bg-member-a-dot shrink-0" />
-              <span className="text-xs text-member-a-ink truncate">
+              <span className="text-sm font-medium text-member-a-ink break-all">
                 {memberA?.nickname ?? "成员一"}
               </span>
             </div>
-            <span className="text-sm font-medium text-member-a-ink price-num">
+            <span className="block text-xl sm:text-2xl font-semibold text-member-a-ink price-num break-all">
               {formatYuanFromCents(totalA)}
             </span>
           </div>
-          <div className="rounded-xl bg-member-b/70 px-3.5 py-2.5 flex items-center justify-between">
+          <div className="rounded-lg border border-member-b-dot/35 bg-member-b px-4 py-4 min-w-0 space-y-3" aria-label={`${memberB?.nickname ?? "待加入"}当日小计`}>
             <div className="flex items-center gap-1.5 min-w-0">
               <span className="w-2 h-2 rounded-full bg-member-b-dot shrink-0" />
-              <span className="text-xs text-member-b-ink truncate">
+              <span className="text-sm font-medium text-member-b-ink break-all">
                 {memberB?.nickname ?? "待加入"}
               </span>
             </div>
-            <span className="text-sm font-medium text-member-b-ink price-num">
+            <span className="block text-xl sm:text-2xl font-semibold text-member-b-ink price-num break-all">
               {formatYuanFromCents(totalB)}
             </span>
           </div>
         </div>
-      </section>
 
       <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
         <button
@@ -210,7 +202,7 @@ export function TimelineView({
                       </div>
                       <div className="flex items-center gap-1.5">
                         {stickerObj && (
-                          <span className="text-base leading-none" title={stickerObj.label}>
+                          <span className="sticker-art text-xl leading-none" title={stickerObj.label}>
                             {stickerObj.emoji}
                           </span>
                         )}
@@ -244,7 +236,7 @@ export function TimelineView({
                       <img
                         src={photoUrl}
                         alt={`${item.title}照片`}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                         loading="lazy"
                       />
                     </button>

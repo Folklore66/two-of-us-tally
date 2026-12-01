@@ -181,5 +181,15 @@
 
 @utility price-num {
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+}
+
+.sticker-art {
+  filter: drop-shadow(0 1px 0 var(--card)) drop-shadow(1px 0 0 var(--card)) drop-shadow(-1px 0 0 var(--card)) drop-shadow(0 -1px 0 var(--card));
+}
+
+.transparency-grid {
+  background-color: var(--card);
+  background-image: conic-gradient(var(--muted) 25%, var(--card) 0 50%, var(--muted) 0 75%, var(--card) 0);
+  background-size: 16px 16px;
 }

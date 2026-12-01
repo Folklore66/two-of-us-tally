@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { compressImageFile } from "./image-compress";
+import { getPhotoEncoding } from "./photo-rules";
 import type { DailyReviewRecord, ExpenseRecord, LedgerMember } from "./demo-data";
 
 export interface LedgerBundle {
@@ -117,9 +118,10 @@ export async function fetchDayExpenses(ledgerId: string, ymd: string): Promise<E
 
 export async function uploadExpensePhoto(ledgerId: string, userId: string, file: File): Promise<string> {
   const compressed = await compressImageFile(file);
-  const path = `${ledgerId}/${userId}/${crypto.randomUUID()}.jpg`;
+  const encoding = getPhotoEncoding(compressed.type);
+  const path = `${ledgerId}/${userId}/${crypto.randomUUID()}.${encoding.extension}`;
   const { error } = await supabase.storage.from("expense-photos").upload(path, compressed, {
-    contentType: "image/jpeg",
+    contentType: encoding.type,
     upsert: false,
   });
   if (error) throw new Error("照片上传失败，请重试");
