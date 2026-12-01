@@ -193,3 +193,93 @@
   background-image: conic-gradient(var(--muted) 25%, var(--card) 0 50%, var(--muted) 0 75%, var(--card) 0);
   background-size: 16px 16px;
 }
+
+/* Paper, ink, and hand-drawn cat stamps for the shared ledger. */
+:root:not(.dark) {
+  --paper: oklch(0.962 0.023 83);
+  --background: var(--paper);
+  --foreground: oklch(0.293 0.034 52);
+  --card: oklch(0.989 0.012 86);
+  --border: oklch(0.875 0.028 74);
+  --paper-line: oklch(0.86 0.045 76);
+  --primary: oklch(0.449 0.101 29);
+  --ring: var(--primary);
+  --secondary: oklch(0.923 0.032 81);
+  --member-a: oklch(0.93 0.047 103);
+  --member-b: oklch(0.937 0.034 26);
+}
+
+:root:not(.dark) body {
+  background-image: radial-gradient(oklch(0.67 0.047 69 / 23%) 0.8px, transparent 1px);
+  background-size: 15px 15px;
+}
+
+.journal-shell, .journal-cover { background-color: transparent; }
+.journal-header { box-shadow: 0 2px 0 oklch(0.63 0.058 63 / 13%); }
+.journal-header button, .journal-nav button { min-height: 44px; }
+.journal-nav { box-shadow: 0 3px 0 oklch(0.64 0.06 64 / 20%); }
+
+.journal-receipt, .journal-entry, .journal-cover form, .journal-review > section {
+  position: relative;
+  border-radius: 9px 14px 11px 12px;
+  box-shadow: 0 3px 0 oklch(0.62 0.067 63 / 13%);
+}
+.journal-receipt { border-bottom-style: dashed; }
+.journal-entry { margin-top: 0.4rem; }
+.journal-entry::before {
+  content: "";
+  position: absolute;
+  inset: -6px 14px auto auto;
+  width: 32px;
+  height: 12px;
+  background: repeating-linear-gradient(45deg, oklch(0.84 0.066 64 / 72%) 0 3px, oklch(0.91 0.059 74 / 72%) 3px 6px);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+.journal-total { border-bottom: 1px dashed var(--paper-line); padding-bottom: .65rem; }
+
+.journal-cat {
+  --fur: oklch(0.86 0.116 66);
+  --ink: oklch(0.37 0.069 48);
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 25px;
+  height: 20px;
+  margin-top: 3px;
+  border-radius: 45% 48% 43% 46%;
+  border: 1.5px solid var(--ink);
+  background:
+    radial-gradient(circle at 30% 49%, var(--ink) 0 1px, transparent 1.25px),
+    radial-gradient(circle at 70% 49%, var(--ink) 0 1px, transparent 1.25px),
+    radial-gradient(ellipse at 50% 66%, var(--ink) 0 1px, transparent 1.4px),
+    radial-gradient(ellipse at 21% 68%, oklch(0.76 0.114 21) 0 1.7px, transparent 2px),
+    radial-gradient(ellipse at 79% 68%, oklch(0.76 0.114 21) 0 1.7px, transparent 2px),
+    var(--fur);
+}
+.journal-cat--ash { --fur: oklch(0.79 0.037 65); }
+.journal-cat::before, .journal-cat::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 8px;
+  height: 8px;
+  top: -3px;
+  border-top: 1.5px solid var(--ink);
+  border-left: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--fur);
+}
+.journal-cat::before { left: 0; transform: rotate(10deg) skewY(17deg); }
+.journal-cat::after { right: 0; transform: rotate(67deg) skewY(17deg); }
+.journal-cover-cats {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 17px;
+  border-radius: 18px 16px 21px 15px;
+  background: var(--card);
+  border: 1px dashed var(--paper-line);
+  transform: rotate(-4deg);
+}

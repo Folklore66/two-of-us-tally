@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookHeart, Sparkles, UserPlus } from "lucide-react";
+import { Sparkles, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -45,11 +45,12 @@ export function OnboardingView({
   };
 
   return (
-    <main className="min-h-screen bg-paper px-5 py-10 flex flex-col justify-between max-w-md mx-auto">
+    <main className="journal-cover min-h-screen bg-paper px-5 py-10 flex flex-col justify-between max-w-md mx-auto">
       <div className="pt-6 space-y-8">
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-card border border-border shadow-xs">
-            <BookHeart className="w-7 h-7 text-primary" strokeWidth={1.7} />
+          <div className="journal-cover-cats" aria-hidden="true">
+            <span className="journal-cat" />
+            <span className="journal-cat journal-cat--ash" />
           </div>
           <h1 className="font-techo text-4xl tracking-wide text-foreground">两小账</h1>
           <p className="text-sm text-muted-foreground">

@@ -79,7 +79,7 @@ export function ReviewView({
   };
 
   return (
-    <div className="space-y-5 pb-28">
+    <div className="journal-review space-y-5 pb-28">
       <DateSwitcher selectedDate={selectedDate} onChangeDate={onChangeDate} />
 
       <section className="bg-card border border-border rounded-2xl p-5 space-y-4">

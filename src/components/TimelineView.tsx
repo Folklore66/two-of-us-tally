@@ -75,7 +75,7 @@ export function TimelineView({
     <div className="space-y-5 pb-28">
       <DateSwitcher selectedDate={selectedDate} onChangeDate={onChangeDate} />
 
-      <section className="space-y-2 px-1 pt-1" aria-label="当日双人共支出">
+      <section className="journal-total space-y-2 px-1 pt-1" aria-label="当日双人共支出">
         <div className="flex items-baseline justify-between">
           <span className="text-xs text-muted-foreground">当日双人共支出</span>
           <span className="text-xs text-muted-foreground">{expenses.length} 笔</span>
@@ -85,9 +85,9 @@ export function TimelineView({
         </div>
       </section>
         <div className="grid grid-cols-2 gap-3" aria-label="当日成员小计">
-          <div className="rounded-lg border border-member-a-dot/35 bg-member-a px-4 py-4 min-w-0 space-y-3" aria-label={`${memberA?.nickname ?? "成员一"}当日小计`}>
+          <div className="journal-receipt rounded-lg border border-member-a-dot/35 bg-member-a px-4 py-4 min-w-0 space-y-3" aria-label={`${memberA?.nickname ?? "成员一"}当日小计`}>
             <div className="flex items-center gap-1.5 min-w-0">
-              <span className="w-2 h-2 rounded-full bg-member-a-dot shrink-0" />
+              <span className="journal-cat" aria-hidden="true" />
               <span className="text-sm font-medium text-member-a-ink break-all">
                 {memberA?.nickname ?? "成员一"}
               </span>
@@ -96,9 +96,9 @@ export function TimelineView({
               {formatYuanFromCents(totalA)}
             </span>
           </div>
-          <div className="rounded-lg border border-member-b-dot/35 bg-member-b px-4 py-4 min-w-0 space-y-3" aria-label={`${memberB?.nickname ?? "待加入"}当日小计`}>
+          <div className="journal-receipt rounded-lg border border-member-b-dot/35 bg-member-b px-4 py-4 min-w-0 space-y-3" aria-label={`${memberB?.nickname ?? "待加入"}当日小计`}>
             <div className="flex items-center gap-1.5 min-w-0">
-              <span className="w-2 h-2 rounded-full bg-member-b-dot shrink-0" />
+              <span className="journal-cat journal-cat--ash" aria-hidden="true" />
               <span className="text-sm font-medium text-member-b-ink break-all">
                 {memberB?.nickname ?? "待加入"}
               </span>
@@ -182,7 +182,7 @@ export function TimelineView({
                     isSlotA ? "bg-member-a-dot" : "bg-member-b-dot"
                   }`}
                 />
-                <div className="bg-card border border-border rounded-2xl p-4 space-y-2.5">
+                <div className="journal-entry bg-card border border-border rounded-2xl p-4 space-y-2.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">

@@ -373,10 +373,11 @@ function Index() {
     : reviews;
 
   return (
-    <div className="min-h-screen bg-paper">
-      <header className="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-border/80">
+    <div className="journal-shell min-h-screen bg-paper">
+      <header className="journal-header sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-border/80">
         <div className="max-w-lg mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
+            <span className="journal-cat" aria-hidden="true" />
             <h1 className="font-techo text-2xl text-foreground tracking-wide">两小账</h1>
             {isDemo && (
               <span className="text-[11px] px-2 py-0.5 rounded-full bg-accent text-accent-foreground">
@@ -448,7 +449,7 @@ function Index() {
         <div className="max-w-lg mx-auto px-4 pb-5 flex items-end justify-between gap-3">
           <nav
             aria-label="主导航"
-            className="pointer-events-auto bg-card/95 backdrop-blur-md border border-border rounded-full p-1 flex items-center gap-1 shadow-sm"
+            className="journal-nav pointer-events-auto bg-card/95 backdrop-blur-md border border-border rounded-full p-1 flex items-center gap-1 shadow-sm"
           >
             <button
               type="button"
